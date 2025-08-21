@@ -1,38 +1,28 @@
 import { useState } from 'react';
-import Button from './components/Button';
-import Input from './components/Input';
-import List from './components/List';
 
-type Todo = {
-  id: number;
-  text: string;
-};
+const App = () => {
+  const [isClicked, setIsChecked] = useState(false);
 
-function App() {
-  // not done useState
-  const [todos, setTodos] = useState<Todo[]>([]);
-  const [text, setText] = useState('');
-
-  const addTodoButton = () => {
-    if (!text.trim()) return;
-
-    const newTodo: Todo = { id: Date.now(), text };
-    setTodos([...todos, newTodo]);
-    setText('');
+  const changeColor = () => {
+    setIsChecked(!isClicked);
   };
 
   return (
     <div className="text-center pt-16">
-      <h1 className="pb-16">Todo App</h1>
-      <div className="space-x-2">
-        <Input value={text} onChange={(e: any) => setText(e.target.value)} />
-        <Button onClick={addTodoButton} />
+      <h1 className="text-3xl fond-bold">Color Changer</h1>
+      <div className="flex justify-center items-center pt-16 pb-16">
+        <div
+          className="w-50 h-20 border rounded-md"
+          style={{ backgroundColor: isClicked ? 'red' : 'green' }}
+        ></div>
       </div>
-      <List />
+      <button
+        className="bg-gray-500 px-2 py-1 rounded-md"
+        onClick={changeColor}
+      >
+        Change
+      </button>
     </div>
   );
-}
-
+};
 export default App;
-
-// need to fix input and button components
